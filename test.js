@@ -8,17 +8,14 @@ const transactions = [
 ];
 //Expected output: { u1: 400, u2: 200 }
 // calculate the total amount of successful transactions
-const total = transactions.reduce((acc, curr) => {
-  if (curr.status == "success") {
-    if (acc[curr.userId]) {
-      acc[curr.userId] = acc[curr.userId] + curr.amount;
-    } else {
-      acc[curr.userId] = curr.amount;
-    }
+const result = transactions.reduce((acc, curr) => {
+  if (curr.status === "success") {
+    acc[curr.userId] = (acc[curr.userId] ?? 0) + curr.amount;
   }
+
   return acc;
-}, {});
-// console.log(total);
+}, Object.create(null));
+console.log(result);
 
 // Q12. Promise concurrency limiter (10 marks)
 // Implement an asynchronous function that executes multiple asynchronous tasks while allowing a maximum of limit tasks to run concurrently.
